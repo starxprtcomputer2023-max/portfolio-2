@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadab Ali — Frontend Developer & AI Educator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E14;
+    --bg-raised: #10141C;
+    --line: #1E2430;
+    --text: #F2F0EA;
+    --text-dim: #8A93A6;
+    --accent: #00D9C0;
+    --accent-dim: #0A3C38;
+    --violet: #8B7FD9;
+    --amber: #FFB454;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--bg);}
+
+  a{color:inherit;text-decoration:none;}
+
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,14,20,0.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .container{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .logo{
+    font-family:var(--mono);font-size:15px;color:var(--accent);
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo::before{content:"›_";}
+  .nav-links{display:flex;gap:36px;font-family:var(--mono);font-size:13px;color:var(--text-dim);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{
+    font-family:var(--mono);font-size:13px;
+    border:1px solid var(--accent);color:var(--accent);
+    padding:8px 16px;border-radius:2px;transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--accent);color:var(--bg);}
+  .burger{display:none;}
+
+  /* HERO — terminal window */
+  header{
+    padding:150px 0 90px;position:relative;z-index:2;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--accent);
+    display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  }
+  .eyebrow .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;
+    box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  h1{
+    font-family:var(--display);
+    font-size:clamp(40px,6vw,74px);
+    font-weight:700;line-height:1.05;letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  h1 .accent{color:var(--accent);}
+  .hero-sub{
+    font-size:19px;color:var(--text-dim);max-width:520px;margin-bottom:40px;
+  }
+  .hero-actions{display:flex;gap:16px;margin-bottom:70px;flex-wrap:wrap;}
+  .btn-primary{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    background:var(--accent);color:var(--bg);
+    padding:14px 26px;border-radius:2px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px var(--accent);}
+  .btn-secondary{
+    font-family:var(--mono);font-size:14px;
+    border:1px solid var(--line);color:var(--text);
+    padding:14px 26px;border-radius:2px;transition:border-color .2s;
+  }
+  .btn-secondary:hover{border-color:var(--text-dim);}
+
+  /* terminal card */
+  .terminal{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    max-width:640px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,0.02);
+  }
+  .terminal-bar span{width:10px;height:10px;border-radius:50%;}
+  .terminal-bar span:nth-child(1){background:#FF5F57;}
+  .terminal-bar span:nth-child(2){background:#FEBC2E;}
+  .terminal-bar span:nth-child(3){background:#28C840;}
+  .terminal-title{
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);
+    margin-left:8px;
+  }
+  .terminal-body{
+    padding:24px;font-family:var(--mono);font-size:14px;
+  }
+  .terminal-body .line{margin-bottom:10px;color:var(--text-dim);}
+  .terminal-body .prompt{color:var(--accent);}
+  .terminal-body .val{color:var(--text);}
+  .terminal-body .cursor{
+    display:inline-block;width:8px;height:16px;background:var(--accent);
+    vertical-align:middle;animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* SECTION SHARED */
+  section{padding:90px 0;position:relative;z-index:2;}
+  .section-head{margin-bottom:56px;}
+  .section-tag{
+    font-family:var(--mono);font-size:12px;color:var(--accent);
+    text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;
+  }
+  .section-title{
+    font-family:var(--display);font-size:clamp(28px,3.4vw,42px);
+    font-weight:600;letter-spacing:-0.01em;
+  }
+  .divider{border:none;border-top:1px solid var(--line);}
+
+  /* STATS */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+  .stat{background:var(--bg-raised);padding:32px 24px;}
+  .stat-num{font-family:var(--display);font-size:36px;font-weight:700;color:var(--accent);}
+  .stat-label{font-family:var(--mono);font-size:12px;color:var(--text-dim);margin-top:6px;}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .skill-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:8px;
+    padding:24px;transition:border-color .25s, transform .25s;
+  }
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+  .skill-card h3{font-family:var(--display);font-size:17px;margin-bottom:10px;}
+  .skill-card p{font-size:14px;color:var(--text-dim);}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .tag{
+    font-family:var(--mono);font-size:11px;color:var(--violet);
+    background:rgba(139,127,217,0.1);border:1px solid rgba(139,127,217,0.25);
+    padding:4px 9px;border-radius:20px;
+  }
+
+  /* PROJECTS timeline */
+  .project{
+    display:grid;grid-template-columns:80px 1fr;gap:24px;
+    padding:32px 0;border-bottom:1px solid var(--line);
+  }
+  .project:last-child{border-bottom:none;}
+  .project-num{font-family:var(--mono);font-size:13px;color:var(--text-dim);padding-top:4px;}
+  .project-title{
+    font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:8px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .project-badge{
+    font-family:var(--mono);font-size:10px;color:var(--amber);
+    border:1px solid rgba(255,180,84,0.3);background:rgba(255,180,84,0.08);
+    padding:3px 8px;border-radius:20px;
+  }
+  .project-desc{color:var(--text-dim);font-size:15px;max-width:640px;margin-bottom:12px;}
+  .project-stack{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--text-dim);}
+  .project-stack span::after{content:"·";margin-left:8px;color:var(--line);}
+  .project-stack span:last-child::after{content:"";}
+
+  /* CTA */
+  .cta-section{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:16px;
+    padding:64px 48px;text-align:center;
+  }
+  .cta-section h2{
+    font-family:var(--display);font-size:clamp(26px,3.6vw,40px);font-weight:600;
+    margin-bottom:16px;
+  }
+  .cta-section p{color:var(--text-dim);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+  footer{
+    border-top:1px solid var(--line);padding:36px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--mono);font-size:13px;color:var(--text-dim);
+  }
+  .foot-links{display:flex;gap:20px;}
+  .foot-links a:hover{color:var(--accent);}
+
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .skills-grid{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+    footer{flex-direction:column;gap:16px;text-align:center;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<nav>
+  <div class="container">
+    <div class="logo">sadab.ali</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <div class="eyebrow"><span class="dot"></span>AVAILABLE FOR PROJECTS</div>
+    <h1>Building products,<br>and the people<br>who <span class="accent">build them.</span></h1>
+    <p class="hero-sub">Frontend developer on the MERN/MEAN stack, and an AI tools educator who's trained 500+ professionals to actually ship with AI — not just talk about it.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View Work →</a>
+      <a href="#contact" class="btn-secondary">Get in touch</a>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span></span><span></span><span></span>
+        <span class="terminal-title">whoami.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span> <span class="val">whoami</span></div>
+        <div class="line">→ Sadab Ali — Full-Stack Developer & Prompt Engineer</div>
+        <div class="line"><span class="prompt">$</span> <span class="val">cat stack.txt</span></div>
+        <div class="line">→ React · Next.js · Angular · Node.js · MongoDB</div>
+        <div class="line"><span class="prompt">$</span> <span class="val">./students --trained</span></div>
+        <div class="line">→ 500+ professionals across AI workflow training</div>
+        <div class="line"><span class="prompt">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="stats">
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">STUDENTS TRAINED</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">PRODUCTS SHIPPED</div></div>
+      <div class="stat"><div class="stat-num">4+</div><div class="stat-label">YEARS BUILDING</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">VENTURES IN PROGRESS</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Capabilities</div>
+      <div class="section-title">What I actually do</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Frontend Engineering</h3>
+        <p>Production-grade interfaces with clean state management and fast load times.</p>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Angular</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Full-Stack Systems</h3>
+        <p>End-to-end builds — API design, auth, databases, deployment.</p>
+        <div class="skill-tags">
+          <span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>AI Workflow Design</h3>
+        <p>Turning AI tools into repeatable systems for teams and individual creators.</p>
+        <div class="skill-tags">
+          <span class="tag">Prompt Engineering</span><span class="tag">Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Selected Work</div>
+      <div class="section-title">Recent builds</div>
+    </div>
+
+    <div class="project">
+      <div class="project-num">01</div>
+      <div>
+        <div class="project-title">BahiBol <span class="project-badge">Voice-first ledger app</span></div>
+        <p class="project-desc">A Hinglish voice-command digital ledger for Indian shopkeepers, with WhatsApp reminders and real-time speech extraction.</p>
+        <div class="project-stack"><span>Expo</span><span>Supabase</span><span>Sarvam AI</span><span>Gemini Flash</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-title">DekoHive <span class="project-badge">Marketplace</span></div>
+        <p class="project-desc">A reverse-bid event decoration marketplace built for the North India local services market.</p>
+        <div class="project-stack"><span>Next.js</span><span>MongoDB</span><span>Reverse-bid engine</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-num">03</div>
+      <div>
+        <div class="project-title">AI Assembly <span class="project-badge">In progress</span></div>
+        <p class="project-desc">In-person and virtual AI training for professionals, starting with chartered accountants — from prompt basics to production workflows.</p>
+        <div class="project-stack"><span>Curriculum design</span><span>Cohort-based</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="container">
+    <hr class="divider" style="margin-bottom:56px;">
+    <div class="section-head">
+      <div class="section-tag">Teaching</div>
+      <div class="section-title">Helping others actually ship with AI</div>
+    </div>
+    <p style="max-width:600px;color:var(--text-dim);font-size:16px;">Over 500 students trained across live and virtual sessions on AI tools, prompt engineering, and applied workflows — for professionals who want outcomes, not theory.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta-section">
+      <h2>Have something worth building?</h2>
+      <p>Open to freelance projects, collaborations, and speaking on AI workflows.</p>
+      <a href="mailto:hello@sadabali.dev" class="btn-primary">hello@sadabali.dev</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+    <div>© 2026 Sadab Ali</div>
+    <div class="foot-links">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
